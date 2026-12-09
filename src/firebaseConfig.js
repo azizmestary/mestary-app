@@ -6,12 +6,12 @@
 // الموضحة في README.md، وليس من إخفاء هذه القيم.
 
 export const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyA8F1truBEaeturlrtF__ATpHVcRyE-xns",
+  authDomain: "mestary-barbershop.firebaseapp.com",
+  projectId: "mestary-barbershop",
+  storageBucket: "mestary-barbershop.firebasestorage.app",
+  messagingSenderId: "22722848430",
+  appId: "1:22722848430:web:62ef170ddba35dbfdbef3f",
 };
 
 // طالما تركت القيم كما هي (الافتراضية)، سيعمل التطبيق محليًا فقط (localStorage)
