@@ -815,7 +815,7 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
           <button onClick={() => setShowHint((s) => !s)} className="w-full text-center text-[11px] mt-4 underline" style={{ color: COLORS.muted }}>{t("firstTime")}</button>
           {showHint && (
             <div className="mt-2 p-3 rounded-xl text-[11px] leading-6 font-mono" style={{ background: COLORS.surface2, color: COLORS.muted }}>
-              {isFirebaseConfigured ? t("firebaseHintNote") : "azizmestary92@gmail.com / Mestary_19920101"}
+
             </div>
           )}
           <button onClick={onBooking} className="w-full text-center text-xs font-bold mt-4 underline" style={{ color: COLORS.muted }}>{t("bookingMode")} →</button>
