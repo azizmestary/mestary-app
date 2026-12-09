@@ -243,7 +243,7 @@ const DICT = {
   resetEmailSent: { ar: "تم إرسال رابط استرجاع كلمة المرور إلى بريدك الإلكتروني ✓", en: "A password reset link has been sent to your email ✓", fr: "Un lien de réinitialisation a été envoyé à votre e-mail ✓" },
   enterEmailFirst: { ar: "أدخل بريدك الإلكتروني أولاً", en: "Enter your email first", fr: "Entrez d'abord votre e-mail" },
   noRoleLinked: { ar: "هذا الحساب غير مرتبط بأي صلاحية داخل التطبيق — تواصل مع المالك", en: "This account has no role linked inside the app — contact the owner", fr: "Ce compte n'a aucun rôle lié dans l'application — contactez le propriétaire" },
-  firebaseHintNote: { ar: "أول حساب مالك يُنشأ يدويًا من Firebase Console — راجع README.md", en: "The first owner account is created manually via the Firebase Console — see README.md", fr: "Le premier compte propriétaire est créé manuellement via la Firebase Console — voir README.md" },
+  
   accountCreated: { ar: "تم إنشاء الحساب ✓", en: "Account created ✓", fr: "Compte créé ✓" },
   cannotResetOtherPassword: { ar: "لا يمكن تعيين كلمة مرور لموظف آخر مباشرة — سيصله رابط استرجاع عند الحاجة عبر بريده", en: "You can't set another staff member's password directly — they'll get a reset link via their own email when needed", fr: "Vous ne pouvez pas définir le mot de passe d'un autre employé directement — il recevra un lien de réinitialisation via son e-mail" },
   removeAccountNote: { ar: "الحذف يوقف وصول هذا الحساب للتطبيق فورًا. لحذفه نهائيًا من Firebase أيضًا، احذفه يدويًا من Firebase Console → Authentication.", en: "Removing stops this account's app access immediately. To fully delete it from Firebase too, remove it manually via Firebase Console → Authentication.", fr: "La suppression bloque immédiatement l'accès de ce compte à l'application. Pour le supprimer complètement de Firebase, retirez-le manuellement via Firebase Console → Authentication." },
@@ -815,7 +815,7 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
           <button onClick={() => setShowHint((s) => !s)} className="w-full text-center text-[11px] mt-4 underline" style={{ color: COLORS.muted }}>{t("firstTime")}</button>
           {showHint && (
             <div className="mt-2 p-3 rounded-xl text-[11px] leading-6 font-mono" style={{ background: COLORS.surface2, color: COLORS.muted }}>
-              {isFirebaseConfigured ? t("firebaseHintNote") : "owner@mestary.com / admin123"}
+              {isFirebaseConfigured ? t("firebaseHintNote") : "azizmestary92@gmail.com / Mestary_19920101"}
             </div>
           )}
           <button onClick={onBooking} className="w-full text-center text-xs font-bold mt-4 underline" style={{ color: COLORS.muted }}>{t("bookingMode")} →</button>
@@ -1917,7 +1917,7 @@ function WelcomePortal({ db, settings, patch }) {
     <div dir={settings.lang === "ar" ? "rtl" : "ltr"} className="min-h-screen flex items-center justify-center p-4" style={{ background: COLORS.bg, fontFamily: "Tajawal, sans-serif" }}>
       <div className="w-full max-w-md">
         <div className="text-center mb-6 flex flex-col items-center">
-          <BrandMark size={64} className="mb-3" />
+          
           <BrandWordmark name={shop} size={34} showSub />
         </div>
         <Card className="p-5">
