@@ -738,23 +738,57 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
     onLogin({ role: acc.role, name: acc.name, employeeId: acc.employeeId || null, branchId: emp ? emp.branchId : (acc.branchId ?? null), accountId: acc.id });
   };
 
-  const submitFirebase = async () => {
-    setError(""); setInfo(""); setBusy(true);
+ const submitFirebase = async () => {
+    setError("");
+    setInfo("");
+    setBusy(true);
     try {
-      const cred = await signInWithEmailAndPassword(auth, identifier.trim(), password);
+      const email = identifier.trim();
+      const cred = await signInWithEmailAndPassword(auth, email, password);
       const snap = await getDoc(doc(firestoreDb, "staff", cred.user.uid));
+
       if (!snap.exists()) {
         setError(t("noRoleLinked"));
         await fbSignOut(auth);
-        setBusy(false);
         return;
       }
-      const staff = snap.data();
-      if (staff.role !== role) { setError(t("wrongRole")); await fbSignOut(auth); setBusy(false); return; }
-      const emp = staff.employeeId ? db.employees.find((e) => e.id === staff.employeeId) : null;
-      onLogin({ role: staff.role, name: staff.name, employeeId: staff.employeeId || null, branchId: emp ? emp.branchId : (staff.branchId ?? null), accountId: cred.user.uid, email: staff.email });
+
+      const staff = snap.data() || {};
+      if (staff.role && role && staff.role !== role) {
+        setError(t("wrongRole"));
+        await fbSignOut(auth);
+        return;
+      }
+
+      const emp = staff.employeeId
+        ? (db.employees || []).find((e) => e.id === staff.employeeId)
+        : null;
+
+      onLogin({
+        role: staff.role || role,
+        name: staff.name || email,
+        employeeId: staff.employeeId || null,
+        branchId: staff.branchId || emp?.branchId || null,
+        uid: cred.user.uid,
+      });
     } catch (e) {
-      setError(t("loginError"));
+      console.error("Login error details:", e);
+      const code = e?.code || "";
+
+      if (
+        code === "auth/invalid-credential" ||
+        code === "auth/wrong-password" ||
+        code === "auth/user-not-found" ||
+        code === "auth/invalid-email"
+      ) {
+        setError(t("loginError"));
+      } else if (code === "auth/too-many-requests") {
+        setError("تمت محاولات كثيرة، يرجى الانتظار قليلاً ثم إعادة المحاولة.");
+      } else if (code === "permission-denied") {
+        setError("تم تسجيل الدخول لكن لا توجد صلاحية قراءة بيانات الموظف (staff) في Firestore.");
+      } else {
+        setError(e?.message || t("loginError"));
+      }
     } finally {
       setBusy(false);
     }
