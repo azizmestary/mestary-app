@@ -805,10 +805,10 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
         setError(e?.message || t("loginError"));
       }
     } finally {
-      setBusy(false);
-    }
+    setBusy(false);
+  }
   };
-  };
+  
 
   const submit = () => { if (busy) return; isFirebaseConfigured ? submitFirebase() : submitLocal(); };
 
@@ -871,9 +871,8 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
           <button onClick={onBooking} className="w-full text-center text-xs font-bold mt-4 underline" style={{ color: COLORS.muted }}>{t("bookingMode")} →</button>
         </Card>
       </div>
-    </div>
-  );
-}
+    );
+  }
 
 /* ============================= DASHBOARD ============================= */
 function Dashboard({ db, settings, setPage, auth, branchScoped, t }) {
