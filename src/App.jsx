@@ -745,7 +745,19 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
     try {
       const email = identifier.trim();
       const cred = await signInWithEmailAndPassword(auth, email, password);
-      const snap = await getDoc(doc(firestoreDb, "staff", cred.user.uid));
+
+      let snap;
+      try {
+        snap = await getDoc(doc(firestoreDb, "staff", cred.user.uid));
+      } catch (firstErr) {
+        const msg = String(firstErr?.message || "").toLowerCase();
+        if (firstErr?.code === "unavailable" || msg.includes("offline")) {
+          await new Promise((r) => setTimeout(r, 900));
+          snap = await getDoc(doc(firestoreDb, "staff", cred.user.uid));
+        } else {
+          throw firstErr;
+        }
+      }
 
       if (!snap.exists()) {
         setError(t("noRoleLinked"));
@@ -771,9 +783,10 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
         branchId: staff.branchId || emp?.branchId || null,
         uid: cred.user.uid,
       });
-    catch (e) {
+    } catch (e) {
       console.error("Login error details:", e);
-      const code = e?.code || "";.
+      const code = e?.code || "";
+      const msg = String(e?.message || "").toLowerCase();
 
       if (
         code === "auth/invalid-credential" ||
@@ -786,12 +799,15 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
         setError("تمت محاولات كثيرة، يرجى الانتظار قليلاً ثم إعادة المحاولة.");
       } else if (code === "permission-denied") {
         setError("تم تسجيل الدخول لكن لا توجد صلاحية قراءة بيانات الموظف (staff) في Firestore.");
+      } else if (code === "unavailable" || msg.includes("offline")) {
+        setError("تعذر الاتصال بقاعدة بيانات Firestore حالياً، تحقق من الشبكة ثم أعد المحاولة.");
       } else {
         setError(e?.message || t("loginError"));
       }
     } finally {
       setBusy(false);
     }
+  };
   };
 
   const submit = () => { if (busy) return; isFirebaseConfigured ? submitFirebase() : submitLocal(); };
