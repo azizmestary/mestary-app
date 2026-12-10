@@ -771,9 +771,9 @@ function LoginScreen({ db, settings, setSettings, onLogin, onBooking }) {
         branchId: staff.branchId || emp?.branchId || null,
         uid: cred.user.uid,
       });
-    } catch (e) {
+    catch (e) {
       console.error("Login error details:", e);
-      const code = e?.code || "";
+      const code = e?.code || "";.
 
       if (
         code === "auth/invalid-credential" ||
